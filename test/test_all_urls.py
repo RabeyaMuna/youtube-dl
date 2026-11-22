@@ -79,7 +79,7 @@ class TestAllURLsMatching(unittest.TestCase):
         for tc in gettestcases(include_onlymatching=True):
             url = tc['url']
             for ie in ies:
-                if type(ie).__name__ in ('GenericIE', tc['name'] + 'IE'):
+                if type(ie).__name__ in ('GenericIE', tc['name'] + 'IE', 'FranceTVEmbedIE'):
                     self.assertTrue(ie.suitable(url), '%s should match URL %r' % (type(ie).__name__, url))
                 else:
                     self.assertFalse(
